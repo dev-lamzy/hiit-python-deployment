@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Create Users</title>
+    <style>
+        /* Page background */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f2f4f7;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* White form container */
+div {
+    background-color: white;
+    width: 400px;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Each label/field */
+label {
+    display: block;
+    margin-bottom: 20px;
+}
+
+/* Field names */
+label > span:first-child {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* Input container */
+label > span:last-child {
+    display: block;
+}
+
+/* Input boxes */
+input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    outline: none;
+}
+
+/* When you click inside an input */
+input:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.2);
+}
+
+/* Submit button */
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background-color: #007bff;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Button hover */
+button:hover {
+    background-color: #0056b3;
+}
+    </style>
+</head>
+<body>
+    <div>
+        <form action="" method="post">
+            {% csrf_token %}
+            {% for message in messages %}
+            {% if message.tags == "success" %}
+            <p style="color: green;">{{message}}</p>
+            {% else %}
+            <p style="color: red;">{{message}}</p>
+            {% endif %}
+            {% endfor %}
+            <label for="username">
+            <span>USERNAME:</span>
+            <span>
+            <input
+            name="username"
+            type="text"
+            id="username"
+            placeholder="Enter Username"
+            />
+            </span>
+            </label>
+
+            <label for="password">
+            <span>Password:</span>
+            <span>
+            <input
+            name="password"
+            type="password"
+            id="Password"
+            placeholder="Enter Password"
+            />
+            </span>
+            </label>
+            <label for="confirm_password">
+            <span>Confirm Password:</span>
+            <span>
+            <input
+            name="confirm_password"
+            type="password"
+            id="confirm_password"
+            placeholder="Confirm Password"
+            />
+            </span>
+            </label>
+            <label for="email">
+            <span>Email:</span>
+            <span>
+            <input
+            name="email"
+            type="email"
+            id="email"
+            placeholder="Enter Email"
+            />
+            </span>
+            </label>
+            <button type="submit">SUBMIT</button>
+        </form>
+    </div>
+</body>
+</html>

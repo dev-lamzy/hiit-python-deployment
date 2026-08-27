@@ -1,0 +1,22 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Form</title>
+    <link rel="stylesheet" href="{% static 'css/output.css' %}">
+</head>
+<body>
+    <form action="{% url 'submit_form' %}" method="post"> {% csrf_token %}
+    <input type="text" 
+    name="name" 
+    placeholder="Enter Your Name"><br>
+
+    <input type="text" 
+    name="Department"
+    placeholder="Enter Your Department"><br>
+    <button type="submit">Submit</button>
+    </form>
+</body>
+</html>
